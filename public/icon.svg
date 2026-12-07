@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="forestBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#143727" />
+      <stop offset="100%" stop-color="#091D14" />
+    </linearGradient>
+    <linearGradient id="royalGold" x1="120" y1="70" x2="390" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8D26A" />
+      <stop offset="50%" stop-color="#E5A93C" />
+      <stop offset="100%" stop-color="#B97B16" />
+    </linearGradient>
+    <linearGradient id="eggShell" x1="200" y1="210" x2="312" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF7" />
+      <stop offset="100%" stop-color="#F2E7CF" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="108" fill="url(#forestBg)" />
+  <rect x="20" y="20" width="472" height="472" rx="92" stroke="url(#royalGold)" stroke-width="6" stroke-opacity="0.6" />
+
+  <!-- Royal Crown -->
+  <path
+    d="M148 188L128 110L198 148L256 84L314 148L384 110L364 188H148Z"
+    fill="url(#royalGold)"
+    stroke="#FFF6D6"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <rect x="144" y="194" width="224" height="22" rx="11" fill="url(#royalGold)" />
+  <circle cx="128" cy="106" r="11" fill="#F8D26A" />
+  <circle cx="256" cy="80" r="14" fill="#F8D26A" />
+  <circle cx="384" cy="106" r="11" fill="#F8D26A" />
+  <!-- Crimson Royal Jewel -->
+  <circle cx="256" cy="158" r="12" fill="#B91C1C" stroke="#FFF6D6" stroke-width="3" />
+
+  <!-- Egg Emblem -->
+  <path
+    d="M256 232C204 232 168 304 168 356C168 412 207 444 256 444C305 444 344 412 344 356C344 304 308 232 256 232Z"
+    fill="url(#eggShell)"
+    stroke="url(#royalGold)"
+    stroke-width="8"
+  />
+  <!-- Golden Yolk Heart -->
+  <circle cx="256" cy="358" r="46" fill="url(#royalGold)" />
+  <ellipse cx="241" cy="342" rx="12" ry="7" transform="rotate(-30 241 342)" fill="#FFFDF7" fill-opacity="0.7" />
+</svg>

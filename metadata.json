@@ -1,0 +1,6 @@
+{
+  "name": "Raja Anda Dukaan",
+  "description": "Royal Desi Egg Kitchen & Fresh Home Delivery in Pani Tanki, Gaya, Bihar (823002). Order hot omelettes, Anda Bhurji, boiled eggs & poached eggs online.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

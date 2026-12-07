@@ -1,0 +1,264 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator registry entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Authenticated user profile with role and contact info.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Menu item sold by Raja Anda Dukaan.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "price": { "type": "number" },
+        "category": { "type": "string", "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "isAvailable": { "type": "boolean" },
+        "isSoldOut": { "type": "boolean" },
+        "isWeightBased": { "type": "boolean" },
+        "defaultWeightKg": { "type": "number" },
+        "isFeatured": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "price", "category", "imageUrl", "isAvailable", "isSoldOut", "isWeightBased", "defaultWeightKg", "isFeatured", "sortOrder", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer food order with delivery details, GPS coordinates, and billing totals.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "trackingId": { "type": "string", "maxLength": 64 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 20 },
+        "deliveryAddress": { "type": "string", "maxLength": 500 },
+        "landmark": { "type": "string", "maxLength": 200 },
+        "gpsLat": { "type": "number" },
+        "gpsLng": { "type": "number" },
+        "gpsStatus": { "type": "string", "enum": ["shared", "denied", "unavailable", "not_requested"] },
+        "itemsSummary": { "type": "string", "maxLength": 2000 },
+        "totalQuantity": { "type": "integer" },
+        "totalWeightKg": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "weightCharge": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "finalTotal": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["phonepe_qr", "cod"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "customer_claimed", "verified", "rejected"] },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "orderStatus": { "type": "string", "enum": ["Pending", "Accepted", "Preparing", "Ready", "Out for Delivery", "Delivered", "Cancelled"] },
+        "cookingInstructions": { "type": "string", "maxLength": 400 },
+        "deliveryInstructions": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "trackingId", "customerName", "customerPhone", "deliveryAddress", "landmark", "gpsStatus", "itemsSummary", "totalQuantity", "totalWeightKg", "subtotal", "deliveryCharge", "weightCharge", "discountAmount", "couponCode", "finalTotal", "paymentMethod", "paymentStatus", "paymentReference", "orderStatus", "cookingInstructions", "deliveryInstructions", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item belonging to an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 120 },
+        "unitPrice": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "isWeightBased": { "type": "boolean" },
+        "weightKg": { "type": "number" },
+        "weightCharge": { "type": "number" },
+        "lineTotal": { "type": "number" }
+      },
+      "required": ["orderId", "productId", "productName", "unitPrice", "quantity", "isWeightBased", "weightKg", "weightCharge", "lineTotal"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Zero-PII live tracking status mirror keyed by tracking token.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "orderStatus": { "type": "string", "enum": ["Pending", "Accepted", "Preparing", "Ready", "Out for Delivery", "Delivered", "Cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "customer_claimed", "verified", "rejected"] },
+        "paymentMethod": { "type": "string", "enum": ["phonepe_qr", "cod"] },
+        "finalTotal": { "type": "number" },
+        "estimatedDeliveryTime": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderCode", "orderStatus", "paymentStatus", "paymentMethod", "finalTotal", "estimatedDeliveryTime", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount coupon code configurable by admin.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 200 },
+        "discountType": { "type": "string", "enum": ["flat", "percent"] },
+        "discountValue": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "maxDiscount": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "description", "discountType", "discountValue", "minOrderAmount", "maxDiscount", "isActive", "expiresAt", "createdAt", "updatedAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Special combo or limited-time promotional offer.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 240 },
+        "badgeText": { "type": "string", "maxLength": 40 },
+        "offerType": { "type": "string", "enum": ["combo", "discount", "limited"] },
+        "comboPrice": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "validUntil": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "badgeText", "offerType", "comboPrice", "originalPrice", "isActive", "validUntil", "createdAt", "updatedAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Storewide delivery, weight pricing, payment QR, and business hours.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "maxLength": 120 },
+        "taglineHindi": { "type": "string", "maxLength": 200 },
+        "taglineEnglish": { "type": "string", "maxLength": 200 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "phoneNumber": { "type": "string", "maxLength": 20 },
+        "address": { "type": "string", "maxLength": 300 },
+        "openingTime": { "type": "string", "maxLength": 30 },
+        "closingTime": { "type": "string", "maxLength": 30 },
+        "isOpen": { "type": "boolean" },
+        "deliveryAvailable": { "type": "boolean" },
+        "deliveryCharge": { "type": "number" },
+        "minimumOrderAmount": { "type": "number" },
+        "estimatedDeliveryTime": { "type": "string", "maxLength": 80 },
+        "deliveryZones": { "type": "array" },
+        "deliveryInstructions": { "type": "string", "maxLength": 400 },
+        "codEnabled": { "type": "boolean" },
+        "phonePeQrImageUrl": { "type": "string", "maxLength": 600 },
+        "upiScanInstructions": { "type": "string", "maxLength": 500 },
+        "weightChargeEnabled": { "type": "boolean" },
+        "weightChargePerKg": { "type": "number" },
+        "notificationSoundEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "taglineHindi", "taglineEnglish", "whatsappNumber", "phoneNumber", "address", "openingTime", "closingTime", "isOpen", "deliveryAvailable", "deliveryCharge", "minimumOrderAmount", "estimatedDeliveryTime", "deliveryZones", "deliveryInstructions", "codEnabled", "phonePeQrImageUrl", "upiScanInstructions", "weightChargeEnabled", "weightChargePerKg", "notificationSoundEnabled", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "PhonePe QR or Cash on Delivery payment confirmation and admin verification record.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["phonepe_qr", "cod"] },
+        "utrOrReference": { "type": "string", "maxLength": 120 },
+        "customerNote": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "customer_claimed", "verified", "rejected"] },
+        "verifiedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderCode", "amount", "method", "utrOrReference", "customerNote", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review moderated by store owner.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "maxLength": 80 },
+        "area": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "maxLength": 400 },
+        "isApproved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "area", "rating", "comment", "isApproved", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin records."
+    },
+    "/profiles/{uid}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Authenticated customer/admin profiles."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public restaurant menu catalog."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII, restricted to admin and order owner."
+    },
+    "/orders/{orderId}/order_items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items for each order."
+    },
+    "/order_tracking/{trackingId}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Zero-PII live order tracking tokens."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupons."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Promotional combos and special offers."
+    },
+    "/business_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Store configuration, delivery rules, weight pricing, and PhonePe QR."
+    },
+    "/payment_records/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Payment reference submissions and manual admin verification."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews."
+    }
+  }
+}
